@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>体育娱乐 • 可改单页模版</title>
+  <meta name="description" content="参照截图布局制作的可二次修改着陆页，含导航分类、顶部横幅、信息卡、按钮与合作 LOGO 区。" />
+  
+  <style>
+    :root{
+      --bg:#05060b;
+      --star:#8aa0ff;
+      --card:#0c0f19;
+      --text:#f4f6ff;
+      --muted:#b6c1e6;
+      --brand:#3a6fff;
+      --accent:#5ab9ff;
+      --radius:18px;
+      --stroke:rgba(255,255,255,.08);
+      --shadow:0 12px 30px rgba(0,0,0,.35)
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1080px,94vw);margin:0 auto}
+
+    body::before{content:"";position:fixed;inset:0;background:
+      radial-gradient(1px 1px at 10% 20%,var(--star),transparent 2px),
+      radial-gradient(1px 1px at 30% 80%,var(--star),transparent 2px),
+      radial-gradient(1px 1px at 70% 30%,var(--star),transparent 2px),
+      radial-gradient(1px 1px at 90% 60%,var(--star),transparent 2px),
+      radial-gradient(1px 1px at 50% 50%,var(--star),transparent 2px);
+      opacity:.25;pointer-events:none}
+
+    .topbar{position:sticky;top:0;z-index:50;background:rgba(5,6,11,.75);backdrop-filter:blur(10px);border-bottom:1px solid var(--stroke)}
+    .cats{display:flex;gap:1.6rem;overflow:auto;padding:.8rem .6rem;scrollbar-width:none}
+    .cats::-webkit-scrollbar{display:none}
+    .cats a{white-space:nowrap;font-weight:700;letter-spacing:.2px}
+
+    .hero{padding:0;margin:0}
+    .banner{position:relative;border-radius:0;height:60vh;min-height:320px;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;
+      background:url('53a9333d-0f6c-45ce-aa15-9fade1edb1c0.png') center/cover no-repeat;}
+    .banner::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
+    .banner-content{position:relative;z-index:1;max-width:800px;padding:1rem}
+    .banner-content .badge{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .6rem;border:1px solid var(--stroke);border-radius:999px;background:rgba(0,0,0,.4);color:#fff;font-size:.82rem}
+    .banner-content .title{font-size:clamp(26px,4vw,48px);font-weight:900;margin:1rem 0 .5rem}
+    .banner-content .subtitle{color:#eee;font-size:1.1rem}
+
+    .marquee{white-space:nowrap;overflow:hidden;border-top:1px dashed var(--stroke);border-bottom:1px dashed var(--stroke);padding:.6rem .2rem;color:var(--muted)}
+    .marquee span{display:inline-block;padding-left:100%;animation:scroll 18s linear infinite}
+    @keyframes scroll{to{transform:translateX(-100%)}}
+
+    .appcard{display:grid;grid-template-columns:1fr;gap:1rem;margin:16px 0 26px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--stroke);border-radius:var(--radius);padding:16px;box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
+    .apphead{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+    .appicon{width:58px;height:58px;border-radius:14px;background:#0a1020 url('app-icon.png') center/cover no-repeat;border:1px solid var(--stroke)}
+    .apptitle{font-size:1.2rem;font-weight:900;display:flex;align-items:center;gap:.6rem}
+    .official{font-size:.78rem;color:#fff;background:linear-gradient(135deg,var(--brand),var(--accent));padding:.2rem .5rem;border-radius:999px}
+    .perk{color:var(--muted);font-size:.95rem}
+
+    .ctas{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-top:14px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,var(--brand),var(--accent));font-weight:900;color:#fff;box-shadow:var(--shadow);transition:.2s}
+    .btn:hover{transform:translateY(-1px)}
+
+    .partners{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:10px}
+    .pill{display:flex;align-items:center;justify-content:center;height:58px;border-radius:14px;border:1px solid var(--stroke);background:rgba(255,255,255,.03);color:var(--muted);font-weight:700}
+
+    footer{color:var(--muted);border-top:1px solid var(--stroke);padding:24px 0 40px;margin-top:20px}
+
+    @media (max-width:980px){
+      .ctas{grid-template-columns:1fr}
+      .partners{grid-template-columns:repeat(3,1fr)}
+      .banner{height:40vh;min-height:220px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <nav class="cats">
+        <a href="https://haobo126.vip" target="_blank">体育</a>
+        <a href="https://haobo126.vip" target="_blank">真人</a>
+        <a href="https://haobo126.vip" target="_blank">电竞</a>
+        <a href="https://haobo126.vip" target="_blank">彩票</a>
+        <a href="https://haobo126.vip" target="_blank">棋牌</a>
+        <a href="https://haobo126.vip" target="_blank">世界杯</a>
+        <a href="https://haobo126.vip" target="_blank">PG麻将</a>
+        <a href="https://haobo126.vip" target="_blank">百家乐</a>
+        <a href="https://haobo126.vip" target="_blank">PG电子</a>
+      </nav>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="banner">
+      <div class="banner-content">
+        <span class="badge">官方活动</span>
+        <h1 class="title">集团全网<span style="background:linear-gradient(135deg,var(--brand),var(--accent));-webkit-background-clip:text;color:transparent">最高现金投注</span></h1>
+        <p class="subtitle">充值即送新人红包，真人/电竞/电子/彩票多品类畅玩。</p>
+      </div>
+    </div>
+    <div class="marquee"><span>咨询客服申请首存彩金【旺商聊客服号：146871608 】</span></div>
+    <div style='text-align:center;margin:10px 0;'><a class='btn' href='https://wwtalk.cc/' target='_blank'>旺商聊</a></div>
+  </section>
+
+  <section class="container appcard">
+    <div class="card">
+      <div class="apphead">
+        <div class="appicon" title="替换 app-icon.png"></div>
+        <div>
+          <div class="apptitle"><span class="official">官方</span><b></b></div>
+          <div class="perk">新人首存多少送多少 <b></b>｜每周任领 <b>18,888元</b>｜流水+包赔｜累计可领 <b>103,432元</b></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+
+        </div>
+      </div>
+
+      <div class="ctas">
+        <a class="btn" href="https://haobo126.vip" target="_blank">好博体育注册</a>
+        <a class="btn" href="https://haobo126.vip" target="_blank">好博体育app下载</a>
+        <a class="btn" href="https://wm287.me" target="_blank">完美体育注册</a>
+        <a class="btn" href="https://wm287.me" target="_blank">完美体育app下载</a>
+      </div>
+
+      <div class="partners">
+        <div class="pill">国际米兰</div>
+        <div class="pill">AC米兰</div>
+        <div class="pill">马德里竞技</div>
+        <div class="pill">阿斯顿维拉</div>
+        <div class="pill">莱斯特城</div>
+        <div class="pill">GG战队</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div>© <span id="year"></span>  保留所有权利 • 请合理安排时间，抵制沉迷。</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
